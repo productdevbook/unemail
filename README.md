@@ -1,6 +1,8 @@
 <!-- prettier-ignore-start -->
 <p align="center">
   <img src=".github/assets/cover.png" alt="unemail" width="100%">
+  <br><br>
+  <a href="https://namespace.so/github-actions/?utm_source=oss&utm_campaign=productdevbook_unemail"><img alt="CI powered by Namespace" src="https://namespace.so/oss/badge.svg" height="28" /></a>
 </p>
 <!-- prettier-ignore-end -->
 
@@ -428,5 +430,3 @@ bun run bench     # see docs/benchmarks.md
 ## License
 
 [MIT](./LICENSE) © [productdevbook](https://github.com/productdevbook)
-
-<a href="https://namespace.so/github-actions/?utm_source=oss&utm_campaign=productdevbook_unemail"><img alt="CI powered by Namespace" src="https://namespace.so/oss/badge.svg" height="28" /></a>
