@@ -42,9 +42,14 @@ export function htmlToText(html: string): string {
 
   // Keep the destination of a link — a plain-text reader that cannot see
   // the anchor still needs somewhere to go.
+  // The tag and its body are bounded and matched in one pass; a single
+  // `[^>]*href=…[^>]*>…[\s\S]*?</a>` pattern backtracks cubically on an
+  // unterminated run of `<a href="x" ` and stalls the event loop.
   out = out.replace(
-    /<a\s+[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi,
-    (_, href: string, inner: string) => {
+    /<a\s([^>]{0,2000})>((?:(?!<\/a>)[\s\S]){0,5000})<\/a>/gi,
+    (match: string, attrs: string, inner: string) => {
+      const href = /href="([^"]+)"/i.exec(attrs)?.[1]
+      if (!href) return match
       const label = inner.replace(/<[^>]+>/g, "").trim()
       return label && label !== href ? `${label} (${href})` : href
     },
