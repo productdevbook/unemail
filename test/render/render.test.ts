@@ -205,4 +205,17 @@ describe("htmlToText", () => {
   it("collapses runs of blank lines", () => {
     expect(htmlToText("<div><div><div>x</div></div></div>")).toBe("x")
   })
+
+  it("stays fast on an unterminated run of anchors", () => {
+    const html = '<a href="x" '.repeat(2000)
+    const start = performance.now()
+    htmlToText(html)
+    expect(performance.now() - start).toBeLessThan(1000)
+  })
+
+  it("keeps the destination of an anchor with other attributes", () => {
+    expect(htmlToText('<a class="b" href="https://acme.com" target="_blank">Acme <b>site</b></a>')).toBe(
+      "Acme site (https://acme.com)",
+    )
+  })
 })
